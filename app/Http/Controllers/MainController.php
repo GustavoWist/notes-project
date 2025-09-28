@@ -8,7 +8,9 @@ class MainController extends Controller
 {
    public function index(){
 
-    echo "i'm inside the app";
+    // show home page
+
+    return view('home');
    
     }
 
