@@ -28,6 +28,11 @@ class UsersTableSeeder extends Seeder
             'username' => 'user3@gmail.com',
             'password' => bcrypt('vasco'),
             'created_at' => date('Y-m-d H:i:s')
+        ],
+        [
+            'username' => 'user4@gmail.com',
+            'password' => bcrypt('vasco123'),
+            'created_at' => date('Y-m-d H:i:s')
         ]]);
         
     }
