@@ -17,9 +17,19 @@ Route::middleware([CheckIfLogged::class])->group(function(){
 // 
 Route::middleware([CheckIsLogged::class])->group(function(){
     
-    Route::get('/', [MainController::class, 'index']);
-    Route::get('/newNote', [MainController::class, 'newNote']);
-    Route::get('/logout', [AuthController::class, 'logout']);
+    Route::get('/', [MainController::class, 'index'])->name('home');
+    Route::get('/newNote', [MainController::class, 'newNote'])->name('new');
+    Route::post('/newNoteSubmit', [MainController::class, 'newNoteSubmit'])->name('newNoteSubmit');
+    
+    // edit note
+    Route::get('/editNote/{id}', [MainController::class, 'editNote'])->name('edit');
+    Route::post('/editNoteSubmit/{id}', [MainController::class, 'editNoteSubmit'])->name('editNoteSubmit');
+    
+    // delete note
+    Route::get('/deleteNote{id}', [MainController::class, 'deleteNote'])->name('delete');
+    Route::get('/deteNoteConfirm/{id}', [MainController::class, 'deleteNoteConfirm'])->name('deleteConfirm');
+    // logout
+    Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 });
 
